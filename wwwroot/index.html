@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MapLarge File Browser</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <main class="page-shell">
+        <section class="browser-card">
+            <header class="browser-header">
+                <div>
+                    <h1>MapLarge File Browser</h1>
+                    <p>Browse fast, search faster, and upload like you meant to</p>
+                </div>
+            </header>
+
+            <section class="toolbar-row">
+                <div class="left-tools">
+                    <button id="backButton" class="btn btn-secondary" type="button">← Back</button>
+                    <div>
+                        <div id="breadcrumb" class="breadcrumb">/</div>
+                        <div id="summary" class="summary">Loading...</div>
+                    </div>
+                </div>
+
+                <div class="right-tools">
+                    <div class="search-row">
+                        <input id="searchInput" type="text" placeholder="Search in this folder..." />
+                        <button id="searchButton" class="btn" type="button">Search</button>
+                    </div>
+
+                    <div class="upload-row">
+                        <input id="fileInput" type="file" />
+                        <button id="uploadButton" class="btn btn-secondary" type="button">Upload</button>
+                    </div>
+
+                    <div class="status-row">
+                        <span id="statusMessage" class="status-message"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="warningBanner" class="warning-banner hidden"></section>
+
+            <section id="errorBanner" class="error-banner hidden" role="alert" aria-live="polite">
+                <div class="message-box-header">
+                    <strong>Error</strong>
+                    <button id="closeErrorButton" class="message-close-button" type="button" aria-label="Close error message">×</button>
+                </div>
+                <div id="errorBannerText" class="message-box-text"></div>
+            </section>
+
+            <section class="list-header grid-row muted">
+                <div>Name</div>
+                <div>Type</div>
+                <div>Modified</div>
+                <div class="align-right">Size</div>
+                <div class="align-right">Action</div>
+            </section>
+
+            <section id="resultsContainer" class="results-container"></section>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>

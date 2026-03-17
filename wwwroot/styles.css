@@ -1,0 +1,324 @@
+:root {
+    color-scheme: dark;
+    --bg-start: #1b1f27;
+    --bg-end: #11151b;
+    --card-bg: rgba(32, 38, 48, 0.94);
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #edf2f7;
+    --muted: #a6b0c3;
+    --accent: #7aa2ff;
+    --accent-soft: rgba(122, 162, 255, 0.14);
+    --danger-bg: rgba(239, 68, 68, 0.16);
+    --warning-bg: rgba(245, 158, 11, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+    background: radial-gradient(circle at top, #2a303b 0%, var(--bg-start) 34%, var(--bg-end) 100%);
+    color: var(--text);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.page-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 48px auto;
+}
+
+.browser-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(8px);
+}
+
+.browser-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+    .browser-header h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+        display: inline-block;
+        padding-bottom: 8px;
+        border-bottom: 2px solid rgba(122, 162, 255, 0.55);
+    }
+
+    .browser-header p {
+        margin: 8px 0 0;
+    }
+
+    .browser-header p,
+    .summary,
+    .muted,
+    .status-message {
+        color: var(--muted);
+    }
+
+.toolbar-row,
+.grid-row {
+    display: grid;
+    gap: 16px;
+}
+
+.toolbar-row {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+    align-items: start;
+    margin-top: 24px;
+}
+
+.left-tools {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.right-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.search-row,
+.upload-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+    .search-row input,
+    .upload-row input[type="file"] {
+        flex: 1;
+        min-width: 0;
+        background: rgba(20, 24, 31, 0.9);
+        color: var(--text);
+        border: 1px solid rgba(122, 162, 255, 0.28);
+        border-radius: 10px;
+        padding: 10px 12px;
+    }
+
+.status-row {
+    min-height: 20px;
+}
+
+.btn {
+    border: 1px solid rgba(122, 162, 255, 0.42);
+    background: var(--accent-soft);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+    .btn:hover,
+    .link-button:hover {
+        filter: brightness(1.08);
+    }
+
+    .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.breadcrumb {
+    font-size: 1rem;
+}
+
+.breadcrumb-link,
+.link-button {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+}
+
+.list-header {
+    margin-top: 22px;
+    padding: 0 16px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.results-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-row {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.3fr) minmax(160px, 1fr) 100px 90px;
+    align-items: center;
+}
+
+    /* Allow grid cells to actually shrink instead of overflowing into adjacent columns */
+    .grid-row > div {
+        min-width: 0;
+    }
+
+.result-row {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+    .result-row:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+.name-cell {
+    min-width: 0;
+    overflow: hidden;
+}
+
+    .name-cell .link-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-align: left;
+        width: 100%;
+        min-width: 0;
+    }
+
+        /* Keep long file and folder names inside the Name column */
+        .name-cell .link-button span:last-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+/* Truncate long search result type/path values so they stay in their column */
+.type-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.icon {
+    font-size: 1.1rem;
+    flex: 0 0 auto;
+}
+
+.align-right {
+    text-align: right;
+}
+
+.action-link {
+    color: var(--accent);
+}
+
+.warning-banner,
+.error-banner,
+.empty-state {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+}
+
+.warning-banner {
+    background: var(--warning-bg);
+}
+
+.error-banner {
+    background: var(--danger-bg);
+}
+
+.empty-state {
+    color: var(--muted);
+    border: 1px dashed var(--border);
+}
+
+.message-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.message-box-text {
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.message-close-button {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0;
+}
+
+    .message-close-button:hover {
+        filter: brightness(1.08);
+    }
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .toolbar-row {
+        grid-template-columns: 1fr;
+    }
+
+    .search-row,
+    .upload-row {
+        flex-wrap: wrap;
+    }
+
+        .search-row input,
+        .upload-row input[type="file"] {
+            width: 100%;
+        }
+
+    .grid-row {
+        grid-template-columns: 1.4fr 1fr;
+    }
+
+        .grid-row > :nth-child(3),
+        .grid-row > :nth-child(4),
+        .grid-row > :nth-child(5) {
+            font-size: 0.9rem;
+        }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: calc(100% - 20px);
+        margin: 18px auto;
+    }
+
+    .browser-card {
+        padding: 18px;
+    }
+
+    .grid-row,
+    .list-header {
+        grid-template-columns: 1fr;
+    }
+
+    .align-right {
+        text-align: left;
+    }
+}
